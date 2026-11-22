@@ -205,10 +205,7 @@ class LoginWindow(QtWidgets.QMainWindow, UI_LoginWindow):
         path = QFileDialog.getExistingDirectory(self, "Select External Drive (USB/HDD)")
         if path:
             self.selected_storage_path = path
-            if backend.initialize_storage(path, default=False):
-                self.update_storage_btn_ui(self.btn_ext_storage_reg, path)
-            else:
-                QMessageBox.critical(self, self.tr("Error"), self.tr("Could not initialize storage."))
+            self.update_storage_btn_ui(self.btn_ext_storage_reg, path)
 
     def update_storage_btn_ui(self, btn, path):
         short_path = path if len(path) < 20 else "..." + path[-15:]
@@ -281,11 +278,21 @@ class LoginWindow(QtWidgets.QMainWindow, UI_LoginWindow):
         if pwd != confirm:
             QMessageBox.warning(self, self.tr("Error"), self.tr("Passwords do not match!"))
             return
-
-        score, strength_msg = backend.audit_password_strenght(pwd)
+        
+        score, strength_msg = backend.audit_password_strength(pwd)
         if score <= 40:
             QMessageBox.warning(self, self.tr("Weak Password"), self.tr("Your password is too weak!\nPlease use a longer password with uppercase, lowercase, numbers and symbols."))
             return
+
+        if self.selected_storage_path:
+            storage_ok = backend.initialize_storage(self.selected_storage_path, default=False)
+        else:
+            storage_ok = backend.initialize_storage(default=True)
+
+        if not storage_ok:
+            QMessageBox.critical(self, self.tr("Error"), self.tr("Could not initialize storage."))
+            return
+        
         if backend.create_user(user, pwd):
             codes = backend.setup_recovery_codes(user, pwd)
             msg_text = self.tr("Account created!")
@@ -541,7 +548,7 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
         passMngr_pass = self.input_pm_reg_pass.text()
         confirm = self.input_pm_reg_pass_confirm.text()
         if passMngr_pass == confirm and passMngr_pass:
-            score, strength_msg = backend.audit_password_strenght(passMngr_pass)
+            score, strength_msg = backend.audit_password_strength(passMngr_pass)
             if score <= 40:
                 QMessageBox.warning(self, self.tr("Weak Password"), self.tr("Your password is too weak!\nPlease use a longer password with uppercase, lowercase, numbers and symbols."))
                 return
@@ -587,8 +594,8 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
             user_mail_item.setFlags(user_mail_item.flags() & ~Qt.ItemFlag.ItemIsEditable)
             self.table_pm_list.setItem(row, 1, user_mail_item) 
             
-            # Password Strenght
-            score, strength_msg = backend.audit_password_strenght(s_pass)
+            # Password Strength
+            score, strength_msg = backend.audit_password_strength(s_pass)
             
             if strength_msg == "Strong":
                 indicator = "🟢"
@@ -1002,7 +1009,7 @@ class CreateVaultDialog(QtWidgets.QDialog, UI_CreateVaultDialog):
             QMessageBox.warning(self, self.tr("Error"), self.tr("Passwords do not match."))
             return
         
-        score, strength_msg = backend.audit_password_strenght(pwd)
+        score, strength_msg = backend.audit_password_strength(pwd)
         if score <= 40:
             QMessageBox.warning(self, self.tr("Weak Password"), self.tr("Your password is too weak!\nPlease use a longer password with uppercase, lowercase, numbers and symbols."))
             return
@@ -1142,7 +1149,7 @@ class AuditPasswordDialog(QtWidgets.QDialog, UI_AuditPasswordDialog):
     def update_meter(self):
         text = self.input_dialog_check_strength.text()
         
-        total, msg = backend.audit_password_strenght(text)
+        total, msg = backend.audit_password_strength(text)
         self.bar_strength_score.setValue(total)
         color = "#f38ba8" 
         if msg == "Moderate":
@@ -1350,7 +1357,7 @@ class AccountPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
         if old_usr_pass == new_usr_pass:
             QMessageBox.warning(self, self.tr("Warning"), self.tr("Your old and new passwords are the same."))
             return
-        score, msg = backend.audit_password_strenght(new_usr_pass)
+        score, msg = backend.audit_password_strength(new_usr_pass)
         if score <= 40:
             QMessageBox.warning(self, self.tr("Weak Password"), self.tr("Your new user password is too weak!\nPlease use a longer password with uppercase, lowercase, numbers and symbols."))
             return
@@ -1371,7 +1378,7 @@ class AccountPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
 
     def update_meter(self):
         text = self.input_new_usr_pass.text()
-        total, msg = backend.audit_password_strenght(text)
+        total, msg = backend.audit_password_strength(text)
         self.progressBar_account_pass.setValue(total)
         color = "#f38ba8" 
         if msg == "Moderate":
@@ -1414,7 +1421,7 @@ class PasswordManagerPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDi
         if old_PM_pass == new_PM_pass:
             QMessageBox.warning(self, self.tr("Warning"), self.tr("Your old and new passwords are the same."))
             return
-        score, msg = backend.audit_password_strenght(new_PM_pass)
+        score, msg = backend.audit_password_strength(new_PM_pass)
         if score <= 40:
             QMessageBox.warning(self, self.tr("Weak Password"), self.tr("Your new Password Manager password is too weak!\nPlease use a longer password with uppercase, lowercase, numbers and symbols."))
             return
@@ -1427,7 +1434,7 @@ class PasswordManagerPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDi
 
     def update_meter(self):
         text = self.input_new_PM_pass.text()
-        total, msg = backend.audit_password_strenght(text)
+        total, msg = backend.audit_password_strength(text)
         self.progressBar_PM_pass.setValue(total)
         color = "#f38ba8" 
         if msg == "Moderate":
@@ -1472,7 +1479,7 @@ class VaultPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
         if old_vault_pass == new_vault_pass:
             QMessageBox.warning(self, self.tr("Warning"), self.tr("Your old and new passwords are the same."))
             return
-        score, msg = backend.audit_password_strenght(new_vault_pass)
+        score, msg = backend.audit_password_strength(new_vault_pass)
         if score <= 40:
             QMessageBox.warning(self, self.tr("Weak Password"), self.tr("Your new vault password is too weak!\nPlease use a longer password with uppercase, lowercase, numbers and symbols."))
             return
@@ -1485,7 +1492,7 @@ class VaultPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
 
     def update_meter(self):
         text = self.input_new_vault_pass.text()
-        total, msg = backend.audit_password_strenght(text)
+        total, msg = backend.audit_password_strength(text)
         self.progressBar_vault_pass.setValue(total)
         color = "#f38ba8" 
         if msg == "Moderate":

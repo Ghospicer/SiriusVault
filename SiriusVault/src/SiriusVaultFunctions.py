@@ -1,5 +1,6 @@
 import os
 import io
+import re
 import json
 import hashlib
 import hmac
@@ -17,6 +18,7 @@ import stat
 import struct
 from PIL import Image
 from dotenv import load_dotenv
+from collections import Counter
 from threading import Timer
 from cryptography.fernet import Fernet
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -1733,26 +1735,124 @@ def list_services_in_passMngr(pass_Mngr=None):
     finally:
         encrypt_passdata_file(pm_outer_key)
 
-# Audit Password Strenght
-def audit_password_strenght(password):
+# Audit Password Strength
+def audit_password_strength(password):
     if not password:
         return 0, "Weak"
     
-    lenght_score = len(password) * 4
+    total_len = len(password)
+    max_length_points = 30
+    if total_len > 19:
+        max_length_points = 40
+        if total_len > 23:
+            max_length_points = 60
+    length_score = min(len(password) * 2, max_length_points)
     complexity_score = 0
 
-    if any(c.isupper() for c in password): complexity_score += 15
-    if any(c.islower() for c in password): complexity_score += 10
-    if any(c.isdigit() for c in password): complexity_score += 15
-    if any(not c.isalnum() and not c.isspace() for c in password): complexity_score += 20
+    upper_chars = [c for c in password if c.isupper()]
+    lower_chars = [c for c in password if c.islower()]
+    digit_chars = [c for c in password if c.isdigit()]
+    symbol_chars = [c for c in password if not c.isalnum() and not c.isspace()]
 
-    total = min(lenght_score + complexity_score, 100)
-    if total > 75:
-        return total, "Strong"
-    elif total > 40:
-        return total, "Moderate"
+    upper_count = len(upper_chars)
+    lower_count = len(lower_chars)
+    digit_count = len(digit_chars)
+    symbol_count = len(symbol_chars)
+
+    is_only_digit = password.isdigit()
+    is_only_symbol = symbol_count == total_len
+    is_majority_upper = upper_count > (total_len / 2)
+    is_majority_lower = lower_count > (total_len / 2)
+    is_majority_digit = digit_count > (total_len / 2)
+
+    if not is_majority_upper and lower_count > 0:
+        upper_score = upper_count * 3
+    elif total_len > 15:
+        if total_len > 23:
+            upper_score = upper_count * 2
+        elif total_len > 19:
+            upper_score = upper_count * 1
+        else:
+            upper_score = upper_count * 0.5
     else:
-        return total, "Weak"
+        upper_score = 0
+
+    if not is_majority_lower and upper_count > 0:
+        lower_score = lower_count * 3
+    elif total_len > 15:
+        if total_len > 23:
+            lower_score = lower_count * 2
+        elif total_len > 19:
+            lower_score = lower_count * 1
+        else:
+            lower_score = lower_count * 0.5
+    else:
+        lower_score = 0
+
+    if not is_only_digit and not is_majority_digit:
+        digit_score = digit_count * 4
+    else:
+        digit_score = 0
+
+    if not is_only_symbol:
+        symbol_score = symbol_count * 5
+    else:
+        symbol_score = 0
+
+    complexity_score = upper_score + lower_score + digit_score + symbol_score
+
+    penalty = 0
+    # Cheking for repeated char
+    most_common_count = Counter(password).most_common(1)[0][1]
+    if total_len >= 4 and (most_common_count / total_len) >= 0.5:
+        penalty += 25
+
+    # Checking for repeated subsequences
+    if re.search(r"(.{2,6})\1+", password):
+        penalty += 20
+
+    # Checking for simple sequential number/letter blocks
+    lower_pw = password.lower()
+    seen_blocks = set()
+    block_hits = 0
+    for seq in (
+        "0123456789",
+        "9876543210",
+        "1234567890",
+        "0987654321",
+        "abcçdefgğhıijklmnoöprsştuüvyz",
+        "zyvüutşsrpöonmlkjiıhğgfedçcba",
+        "abcdefghijklmnopqrstuvwxyz",
+        "zyxwvutsrqponmlkjihgfedcba",
+        "qwertyuıopğü",
+        "üğpoıuytrewq",
+        "qwertyuiop",
+        "poiuytrewq",
+        "asdfghjklşi",
+        "işlkjhgfdsa",
+        "asdfghjkl",
+        "kjhgfdsa"
+    ):
+        for i in range(len(seq) - 3):
+            sub = seq[i : i+4]
+            if sub in lower_pw and sub not in seen_blocks:
+                seen_blocks.add(sub)
+                block_hits += 1
+
+                seq_penalty = min(4 + (block_hits - 1) * 2, 12)
+
+                penalty += seq_penalty
+                
+
+    raw_score = length_score + complexity_score - penalty
+    total_score = max(0, min(raw_score, 100))
+
+    if total_score > 75:
+        return total_score, "Strong"
+    elif total_score > 40:
+        return total_score, "Moderate"
+    else:
+        return total_score, "Weak"
     
 # Generate Password
 def generate_password(length=16, use_upper=True, use_lower=True, use_digits=True, use_specials=True, use_advanced_specials=False, min_upper=1, min_lower=1, min_digits=1, min_specials=1):
