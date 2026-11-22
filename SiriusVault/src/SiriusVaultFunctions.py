@@ -1831,7 +1831,7 @@ def audit_password_strength(password):
         "asdfghjklşi",
         "işlkjhgfdsa",
         "asdfghjkl",
-        "kjhgfdsa"
+        "lkjhgfdsa"
     ):
         for i in range(len(seq) - 3):
             sub = seq[i : i+4]
