@@ -151,6 +151,9 @@ class LoginWindow(QtWidgets.QMainWindow, UI_LoginWindow):
         self.btn_register_back.clicked.connect(lambda: self.stackedWidget.setCurrentIndex(0))
         self.btn_ext_storage_reg.clicked.connect(self.select_external_storage_reg)
 
+        # --- Progress Bar Connection ---
+        self.input_user_password_reg.textChanged.connect(self.update_meter)
+
         # --- Language Change ---
         self.combo_login_language.currentIndexChanged.connect(self.change_language)
         self.combo_register_language.currentIndexChanged.connect(self.change_language) 
@@ -166,6 +169,20 @@ class LoginWindow(QtWidgets.QMainWindow, UI_LoginWindow):
         if dialog.exec():
             if dialog.recovered_password:
                 self.stackedWidget.setCurrentIndex(0)
+
+    def update_meter(self):
+        text = self.input_user_password_reg.text()
+        total, msg = backend.audit_password_strength(text)
+        self.progressBar_reg_pass.setValue(total)
+        color = "#f38ba8" 
+        if msg == "Moderate":
+            color = "#fab387"
+        elif msg == "Strong":
+            color = "#a6e3a1"
+        self.progressBar_reg_pass.setStyleSheet(f"""
+            QProgressBar {{ border: none; background-color: #313244; border-radius: 2px; height: 9px; text-align: center; }}
+            QProgressBar::chunk {{ background-color: {color}; border-radius: 2px; }}
+        """)
 
     def change_language(self, index):
 
@@ -1441,7 +1458,7 @@ class PasswordManagerPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDi
             color = "#fab387"
         elif msg == "Strong":
             color = "#a6e3a1"
-        self.progressBar_account_pass.setStyleSheet(f"""
+        self.progressBar_PM_pass.setStyleSheet(f"""
             QProgressBar {{ border: none; background-color: #313244; border-radius: 2px; height: 9px; text-align: center; }}
             QProgressBar::chunk {{ background-color: {color}; border-radius: 2px; }}
         """)
@@ -1499,7 +1516,7 @@ class VaultPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
             color = "#fab387"
         elif msg == "Strong":
             color = "#a6e3a1"
-        self.progressBar_account_pass.setStyleSheet(f"""
+        self.progressBar_vault_pass.setStyleSheet(f"""
             QProgressBar {{ border: none; background-color: #313244; border-radius: 2px; height: 9px; text-align: center; }}
             QProgressBar::chunk {{ background-color: {color}; border-radius: 2px; }}
         """)

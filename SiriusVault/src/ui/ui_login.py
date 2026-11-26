@@ -372,6 +372,25 @@ class Ui_MainWindow(object):
         self.input_user_password_reg.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
         self.input_user_password_reg.setObjectName("input_user_password_reg")
         self.verticalLayout_2.addWidget(self.input_user_password_reg)
+        self.progressBar_reg_pass = QtWidgets.QProgressBar(parent=self.frame_register)
+        self.progressBar_reg_pass.setMinimumSize(QtCore.QSize(0, 9))
+        self.progressBar_reg_pass.setMaximumSize(QtCore.QSize(16777215, 9))
+        self.progressBar_reg_pass.setStyleSheet("QProgressBar {\n"
+"    border: none;\n"
+"    background-color: #313244;\n"
+"    border-radius: 2px;\n"
+"    height: 9px;\n"
+"    text-align: center;\n"
+"}\n"
+"\n"
+"QProgressBar::chunk {\n"
+"    background-color: #f38ba8;\n"
+"    border-radius: 2px;\n"
+"}")
+        self.progressBar_reg_pass.setProperty("value", 0)
+        self.progressBar_reg_pass.setTextVisible(False)
+        self.progressBar_reg_pass.setObjectName("progressBar_reg_pass")
+        self.verticalLayout_2.addWidget(self.progressBar_reg_pass)
         self.label = QtWidgets.QLabel(parent=self.frame_register)
         self.label.setMinimumSize(QtCore.QSize(0, 20))
         self.label.setMaximumSize(QtCore.QSize(16777215, 25))

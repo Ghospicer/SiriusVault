@@ -1845,7 +1845,7 @@ def audit_password_strength(password):
                 
 
     raw_score = length_score + complexity_score - penalty
-    total_score = max(0, min(raw_score, 100))
+    total_score = int(max(0, min(raw_score, 100)))
 
     if total_score > 75:
         return total_score, "Strong"
