@@ -363,6 +363,7 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
 
         # --- PM Page ---
         self.btn_pm_auth.clicked.connect(self.handle_pm_login)
+        self.input_pm_auth_pass.returnPressed.connect(self.handle_pm_login)
         self.btn_pm_reg.clicked.connect(self.handle_pm_register)
         self.btn_pm_add.clicked.connect(self.open_pm_add_dialog)
         self.btn_pm_audit.clicked.connect(self.open_pm_audit_dialog)
@@ -431,6 +432,10 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
 
         backend.save_config_settings("language_index", index)
         self.comboBox_language.setCurrentIndex(index)
+
+    def change_app_theme(self):
+        # UNDER CONSTRUCTION
+        return
 
     def show_my_vaults(self):
         self.stackedWidget.setCurrentIndex(0)
@@ -1272,9 +1277,13 @@ class GeneratePasswordDialog(QtWidgets.QDialog, UI_GeneratePasswordDialog):
         if index == 0:
             self.btn_gen_password.setStyleSheet(active_style)
             self.btn_gen_passphrase.setStyleSheet(inactive_style)
+            if self.output_dialog_genP_generatedPhrase.echoMode() == QtWidgets.QLineEdit.EchoMode.Normal:
+                self.output_dialog_genP_generatedPhrase.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
         else:
             self.btn_gen_password.setStyleSheet(inactive_style)
             self.btn_gen_passphrase.setStyleSheet(active_style)
+            if self.output_dialog_genP_generatedPword.echoMode() == QtWidgets.QLineEdit.EchoMode.Normal:
+                self.output_dialog_genP_generatedPword.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
 
         for i in range(self.stackedWidget.count()):
             page = self.stackedWidget.widget(i)
@@ -1291,7 +1300,6 @@ class GeneratePasswordDialog(QtWidgets.QDialog, UI_GeneratePasswordDialog):
         current_page = self.stackedWidget.currentIndex()
 
         if current_page == 0:
-            self.lbl_dialog_genP_outputTitle.setText("Generated Password:")
 
             length = self.spinBox_length.value()
             upper = self.chk_upper.isChecked()
@@ -1308,12 +1316,11 @@ class GeneratePasswordDialog(QtWidgets.QDialog, UI_GeneratePasswordDialog):
             generated_password = backend.generate_password(length, upper, lower, digits, specials, adv_specials, min_upper, min_lower, min_digits, min_specials)
 
             if generated_password:
-                self.output_dialog_genP_generatedP.setText(generated_password)
+                self.output_dialog_genP_generatedPword.setText(generated_password)
             else:
-                self.output_dialog_genP_generatedP.setText("Invalid Settings!")
+                self.output_dialog_genP_generatedPword.setText("Invalid Settings!")
         
         elif current_page == 1:
-            self.lbl_dialog_genP_outputTitle.setText("Generated Passphrase:")
 
             wordCount = self.spinBox_wordCount.value()
             sep_text = self.combo_separator.currentText()
@@ -1327,14 +1334,21 @@ class GeneratePasswordDialog(QtWidgets.QDialog, UI_GeneratePasswordDialog):
             number = self.chk_includeNum.isChecked()
 
             phrase = backend.generate_passphrase(wordCount, separator, capitalize, number)
-            self.output_dialog_genP_generatedP.setText(phrase)
+            self.output_dialog_genP_generatedPhrase.setText(phrase)
 
 
     def toggle_reveal(self):
-        if self.output_dialog_genP_generatedP.echoMode() == QtWidgets.QLineEdit.EchoMode.Password:
-            self.output_dialog_genP_generatedP.setEchoMode(QtWidgets.QLineEdit.EchoMode.Normal)
+        current_page = self.stackedWidget.currentIndex()
+        if current_page == 0:
+            if self.output_dialog_genP_generatedPword.echoMode() == QtWidgets.QLineEdit.EchoMode.Password:
+                self.output_dialog_genP_generatedPword.setEchoMode(QtWidgets.QLineEdit.EchoMode.Normal)
+            else:
+                self.output_dialog_genP_generatedPword.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
         else:
-            self.output_dialog_genP_generatedP.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
+            if self.output_dialog_genP_generatedPhrase.echoMode() == QtWidgets.QLineEdit.EchoMode.Password:
+                self.output_dialog_genP_generatedPhrase.setEchoMode(QtWidgets.QLineEdit.EchoMode.Normal)
+            else:
+                self.output_dialog_genP_generatedPhrase.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
 
     def copy_to_clipboard(self):
         text_to_copy = self.output_dialog_genP_generatedP.text()

@@ -12,14 +12,14 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_Dialog(object):
     def setupUi(self, Dialog):
         Dialog.setObjectName("Dialog")
-        Dialog.resize(500, 450)
+        Dialog.resize(500, 500)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Fixed, QtWidgets.QSizePolicy.Policy.Fixed)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(Dialog.sizePolicy().hasHeightForWidth())
         Dialog.setSizePolicy(sizePolicy)
-        Dialog.setMinimumSize(QtCore.QSize(500, 280))
-        Dialog.setMaximumSize(QtCore.QSize(500, 450))
+        Dialog.setMinimumSize(QtCore.QSize(500, 300))
+        Dialog.setMaximumSize(QtCore.QSize(500, 500))
         Dialog.setStyleSheet("QDialog {\n"
 "    background-color: #1e1e2e;\n"
 "    color: #cdd6f4;\n"
@@ -59,40 +59,6 @@ class Ui_Dialog(object):
         self.btn_gen_passphrase.setObjectName("btn_gen_passphrase")
         self.horizontalLayout_3.addWidget(self.btn_gen_passphrase)
         self.verticalLayout.addLayout(self.horizontalLayout_3)
-        self.horizontalLayout = QtWidgets.QHBoxLayout()
-        self.horizontalLayout.setObjectName("horizontalLayout")
-        self.lbl_dialog_genP_outputTitle = QtWidgets.QLabel(parent=Dialog)
-        self.lbl_dialog_genP_outputTitle.setMinimumSize(QtCore.QSize(0, 35))
-        self.lbl_dialog_genP_outputTitle.setMaximumSize(QtCore.QSize(16777215, 35))
-        self.lbl_dialog_genP_outputTitle.setStyleSheet("QLabel {\n"
-"    color: #cdd6f4;\n"
-"    font-size: 10pt;\n"
-"    font-weight: bold;\n"
-"}")
-        self.lbl_dialog_genP_outputTitle.setObjectName("lbl_dialog_genP_outputTitle")
-        self.horizontalLayout.addWidget(self.lbl_dialog_genP_outputTitle)
-        self.output_dialog_genP_generatedP = QtWidgets.QLineEdit(parent=Dialog)
-        self.output_dialog_genP_generatedP.setMinimumSize(QtCore.QSize(0, 35))
-        self.output_dialog_genP_generatedP.setMaximumSize(QtCore.QSize(16777215, 35))
-        self.output_dialog_genP_generatedP.setStyleSheet("QLineEdit {\n"
-"    background-color: #11111b;\n"
-"    border: 1px solid #45475a;\n"
-"    border-radius: 4px;\n"
-"    color: #a6adc8;\n"
-"    padding: 8px;\n"
-"    font-size: 10pt;\n"
-"}\n"
-"\n"
-"QLineEdit:focus {\n"
-"    border: 1px solid #89b4fa;\n"
-"}")
-        self.output_dialog_genP_generatedP.setText("")
-        self.output_dialog_genP_generatedP.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
-        self.output_dialog_genP_generatedP.setReadOnly(True)
-        self.output_dialog_genP_generatedP.setPlaceholderText("")
-        self.output_dialog_genP_generatedP.setObjectName("output_dialog_genP_generatedP")
-        self.horizontalLayout.addWidget(self.output_dialog_genP_generatedP)
-        self.verticalLayout.addLayout(self.horizontalLayout)
         self.stackedWidget = QtWidgets.QStackedWidget(parent=Dialog)
         self.stackedWidget.setObjectName("stackedWidget")
         self.page = QtWidgets.QWidget()
@@ -109,6 +75,45 @@ class Ui_Dialog(object):
         self.line_10.setFrameShadow(QtWidgets.QFrame.Shadow.Sunken)
         self.line_10.setObjectName("line_10")
         self.verticalLayout_4.addWidget(self.line_10)
+        self.horizontalLayout = QtWidgets.QHBoxLayout()
+        self.horizontalLayout.setObjectName("horizontalLayout")
+        self.lbl_dialog_genP_outputTitle = QtWidgets.QLabel(parent=self.page)
+        self.lbl_dialog_genP_outputTitle.setMinimumSize(QtCore.QSize(0, 35))
+        self.lbl_dialog_genP_outputTitle.setMaximumSize(QtCore.QSize(16777215, 35))
+        self.lbl_dialog_genP_outputTitle.setStyleSheet("QLabel {\n"
+"    color: #cdd6f4;\n"
+"    font-size: 10pt;\n"
+"    font-weight: bold;\n"
+"}")
+        self.lbl_dialog_genP_outputTitle.setObjectName("lbl_dialog_genP_outputTitle")
+        self.horizontalLayout.addWidget(self.lbl_dialog_genP_outputTitle)
+        self.output_dialog_genP_generatedPword = QtWidgets.QLineEdit(parent=self.page)
+        self.output_dialog_genP_generatedPword.setMinimumSize(QtCore.QSize(0, 35))
+        self.output_dialog_genP_generatedPword.setMaximumSize(QtCore.QSize(16777215, 35))
+        self.output_dialog_genP_generatedPword.setStyleSheet("QLineEdit {\n"
+"    background-color: #11111b;\n"
+"    border: 1px solid #45475a;\n"
+"    border-radius: 4px;\n"
+"    color: #a6adc8;\n"
+"    padding: 8px;\n"
+"    font-size: 10pt;\n"
+"}\n"
+"\n"
+"QLineEdit:focus {\n"
+"    border: 1px solid #89b4fa;\n"
+"}")
+        self.output_dialog_genP_generatedPword.setText("")
+        self.output_dialog_genP_generatedPword.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
+        self.output_dialog_genP_generatedPword.setReadOnly(True)
+        self.output_dialog_genP_generatedPword.setPlaceholderText("")
+        self.output_dialog_genP_generatedPword.setObjectName("output_dialog_genP_generatedPword")
+        self.horizontalLayout.addWidget(self.output_dialog_genP_generatedPword)
+        self.verticalLayout_4.addLayout(self.horizontalLayout)
+        self.line_4 = QtWidgets.QFrame(parent=self.page)
+        self.line_4.setFrameShape(QtWidgets.QFrame.Shape.HLine)
+        self.line_4.setFrameShadow(QtWidgets.QFrame.Shadow.Sunken)
+        self.line_4.setObjectName("line_4")
+        self.verticalLayout_4.addWidget(self.line_4)
         self.horizontalLayout_4 = QtWidgets.QHBoxLayout()
         self.horizontalLayout_4.setObjectName("horizontalLayout_4")
         self.verticalLayout_3 = QtWidgets.QVBoxLayout()
@@ -330,11 +335,11 @@ class Ui_Dialog(object):
         self.verticalLayout_9.addWidget(self.spinBox_minDigits)
         self.horizontalLayout_5.addLayout(self.verticalLayout_9)
         self.verticalLayout_4.addLayout(self.horizontalLayout_5)
-        self.line_4 = QtWidgets.QFrame(parent=self.page)
-        self.line_4.setFrameShape(QtWidgets.QFrame.Shape.HLine)
-        self.line_4.setFrameShadow(QtWidgets.QFrame.Shadow.Sunken)
-        self.line_4.setObjectName("line_4")
-        self.verticalLayout_4.addWidget(self.line_4)
+        self.line_14 = QtWidgets.QFrame(parent=self.page)
+        self.line_14.setFrameShape(QtWidgets.QFrame.Shape.HLine)
+        self.line_14.setFrameShadow(QtWidgets.QFrame.Shadow.Sunken)
+        self.line_14.setObjectName("line_14")
+        self.verticalLayout_4.addWidget(self.line_14)
         spacerItem = QtWidgets.QSpacerItem(20, 40, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
         self.verticalLayout_4.addItem(spacerItem)
         self.gridLayout.addLayout(self.verticalLayout_4, 0, 0, 1, 1)
@@ -343,6 +348,43 @@ class Ui_Dialog(object):
         self.page_2.setObjectName("page_2")
         self.verticalLayout_11 = QtWidgets.QVBoxLayout(self.page_2)
         self.verticalLayout_11.setObjectName("verticalLayout_11")
+        self.horizontalLayout_7 = QtWidgets.QHBoxLayout()
+        self.horizontalLayout_7.setContentsMargins(0, 0, -1, -1)
+        self.horizontalLayout_7.setObjectName("horizontalLayout_7")
+        self.label_3 = QtWidgets.QLabel(parent=self.page_2)
+        self.label_3.setMinimumSize(QtCore.QSize(0, 35))
+        self.label_3.setMaximumSize(QtCore.QSize(16777215, 35))
+        self.label_3.setStyleSheet("QLabel {\n"
+"    color: #cdd6f4;\n"
+"    font-size: 10pt;\n"
+"    font-weight: bold;\n"
+"}")
+        self.label_3.setObjectName("label_3")
+        self.horizontalLayout_7.addWidget(self.label_3)
+        self.output_dialog_genP_generatedPhrase = QtWidgets.QLineEdit(parent=self.page_2)
+        self.output_dialog_genP_generatedPhrase.setMinimumSize(QtCore.QSize(0, 35))
+        self.output_dialog_genP_generatedPhrase.setMaximumSize(QtCore.QSize(16777215, 35))
+        self.output_dialog_genP_generatedPhrase.setStyleSheet("QLineEdit {\n"
+"    background-color: #11111b;\n"
+"    border: 1px solid #45475a;\n"
+"    border-radius: 4px;\n"
+"    color: #a6adc8;\n"
+"    padding: 8px;\n"
+"    font-size: 10pt;\n"
+"}\n"
+"\n"
+"QLineEdit:focus {\n"
+"    border: 1px solid #89b4fa;\n"
+"}")
+        self.output_dialog_genP_generatedPhrase.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
+        self.output_dialog_genP_generatedPhrase.setObjectName("output_dialog_genP_generatedPhrase")
+        self.horizontalLayout_7.addWidget(self.output_dialog_genP_generatedPhrase)
+        self.verticalLayout_11.addLayout(self.horizontalLayout_7)
+        self.line_15 = QtWidgets.QFrame(parent=self.page_2)
+        self.line_15.setFrameShape(QtWidgets.QFrame.Shape.HLine)
+        self.line_15.setFrameShadow(QtWidgets.QFrame.Shadow.Sunken)
+        self.line_15.setObjectName("line_15")
+        self.verticalLayout_11.addWidget(self.line_15)
         self.horizontalLayout_13 = QtWidgets.QHBoxLayout()
         self.horizontalLayout_13.setSpacing(20)
         self.horizontalLayout_13.setObjectName("horizontalLayout_13")
@@ -422,6 +464,11 @@ class Ui_Dialog(object):
         self.verticalLayout_6.addWidget(self.chk_includeNum)
         self.horizontalLayout_13.addLayout(self.verticalLayout_6)
         self.verticalLayout_11.addLayout(self.horizontalLayout_13)
+        self.line_16 = QtWidgets.QFrame(parent=self.page_2)
+        self.line_16.setFrameShape(QtWidgets.QFrame.Shape.HLine)
+        self.line_16.setFrameShadow(QtWidgets.QFrame.Shadow.Sunken)
+        self.line_16.setObjectName("line_16")
+        self.verticalLayout_11.addWidget(self.line_16)
         spacerItem1 = QtWidgets.QSpacerItem(20, 40, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
         self.verticalLayout_11.addItem(spacerItem1)
         self.stackedWidget.addWidget(self.page_2)
@@ -498,7 +545,7 @@ class Ui_Dialog(object):
         self.verticalLayout.addLayout(self.horizontalLayout_2)
 
         self.retranslateUi(Dialog)
-        self.stackedWidget.setCurrentIndex(0)
+        self.stackedWidget.setCurrentIndex(1)
         QtCore.QMetaObject.connectSlotsByName(Dialog)
 
     def retranslateUi(self, Dialog):
@@ -518,6 +565,7 @@ class Ui_Dialog(object):
         self.label_5.setText(_translate("Dialog", "Min. Lower: "))
         self.chk_digits.setText(_translate("Dialog", "0-9"))
         self.label_6.setText(_translate("Dialog", "Min. Numbers: "))
+        self.label_3.setText(_translate("Dialog", "Generated Passphrase"))
         self.lbl_wordCount.setText(_translate("Dialog", "Word Count: "))
         self.chk_capitalize.setText(_translate("Dialog", "Capitalize"))
         self.lbl_separator.setText(_translate("Dialog", "Separator: "))
