@@ -114,6 +114,20 @@ def clear_sensitive_clipboard():
     
     last_copied_sensitive_data = None
 
+def update_meter(line_edit: QLineEdit, progressBar: QtWidgets.QProgressBar, status_lbl: QtWidgets.QLabel | None = None,) -> None:
+    text = line_edit.text()
+    total, msg = backend.audit_password_strength(text)
+    progressBar.setValue(total)
+
+    if progressBar.property("strength") != msg:
+        progressBar.setProperty("strength", msg)
+        style = progressBar.style()
+        style.unpolish(progressBar)
+        style.polish(progressBar)
+
+    if status_lbl is not None:
+        status_lbl.setText(msg)
+
 class JumpSlider(QtWidgets.QSlider):
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
@@ -133,6 +147,7 @@ class LoginWindow(QtWidgets.QMainWindow, UI_LoginWindow):
         #uic.loadUi(get_ui_path("login.ui"), self)
         self.setupUi(self)
 
+        self.stackedWidget.setCurrentIndex(0)
         self.selected_storage_path = None 
         self.temp_password_holder = None
 
@@ -152,7 +167,7 @@ class LoginWindow(QtWidgets.QMainWindow, UI_LoginWindow):
         self.btn_ext_storage_reg.clicked.connect(self.select_external_storage_reg)
 
         # --- Progress Bar Connection ---
-        self.input_user_password_reg.textChanged.connect(self.update_meter)
+        self.input_user_password_reg.textChanged.connect(lambda _:update_meter(self.input_user_password_reg, self.progressBar_reg_pass))
 
         # --- Language Change ---
         self.combo_login_language.currentIndexChanged.connect(self.change_language)
@@ -169,20 +184,6 @@ class LoginWindow(QtWidgets.QMainWindow, UI_LoginWindow):
         if dialog.exec():
             if dialog.recovered_password:
                 self.stackedWidget.setCurrentIndex(0)
-
-    def update_meter(self):
-        text = self.input_user_password_reg.text()
-        total, msg = backend.audit_password_strength(text)
-        self.progressBar_reg_pass.setValue(total)
-        color = "#f38ba8" 
-        if msg == "Moderate":
-            color = "#fab387"
-        elif msg == "Strong":
-            color = "#a6e3a1"
-        self.progressBar_reg_pass.setStyleSheet(f"""
-            QProgressBar {{ border: none; background-color: #313244; border-radius: 2px; height: 9px; text-align: center; }}
-            QProgressBar::chunk {{ background-color: {color}; border-radius: 2px; }}
-        """)
 
     def change_language(self, index):
 
@@ -369,6 +370,7 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
         self.btn_pm_audit.clicked.connect(self.open_pm_audit_dialog)
         self.btn_pm_gen.clicked.connect(self.open_pm_gen_dialog)
         self.btn_pm_logout.clicked.connect(self.logout_pm_only)
+        self.input_pm_reg_pass.textChanged.connect(lambda _,: update_meter(self.input_pm_reg_pass, self.progressBar_PM_register))
 
         # --- Settings ---
         self.btn_settings_dZ_deleteAC.clicked.connect(self.delete_account_logic)
@@ -1018,6 +1020,7 @@ class CreateVaultDialog(QtWidgets.QDialog, UI_CreateVaultDialog):
         
         self.btn_dialog_vCreate_create.clicked.connect(self.validate)
         self.btn_dialog_vCreate_cancel.clicked.connect(self.reject)
+        self.input_dialog_vpassword.textChanged.connect(lambda _: update_meter(self.input_dialog_vpassword, self.progressBar_v_pass))
 
     def validate(self):
         vault_name = self.input_dialog_vname.text()
@@ -1166,23 +1169,8 @@ class AuditPasswordDialog(QtWidgets.QDialog, UI_AuditPasswordDialog):
 
         setup_password_toggle(self.input_dialog_check_strength)
 
-        self.input_dialog_check_strength.textChanged.connect(self.update_meter)
+        self.input_dialog_check_strength.textChanged.connect(lambda _: update_meter(self.input_dialog_check_strength, self.bar_strength_score, self.lbl_audit_message))
 
-    def update_meter(self):
-        text = self.input_dialog_check_strength.text()
-        
-        total, msg = backend.audit_password_strength(text)
-        self.bar_strength_score.setValue(total)
-        color = "#f38ba8" 
-        if msg == "Moderate":
-            color = "#fab387"
-        elif msg == "Strong":
-            color = "#a6e3a1"
-        self.bar_strength_score.setStyleSheet(f"""
-            QProgressBar {{ border: none; background-color: #313244; border-radius: 2px; height: 9px; text-align: center; }}
-            QProgressBar::chunk {{ background-color: {color}; border-radius: 2px; }}
-        """)
-        self.lbl_audit_message.setText(msg)
 
 class GeneratePasswordDialog(QtWidgets.QDialog, UI_GeneratePasswordDialog):
     def __init__(self, parent=None):
@@ -1369,7 +1357,7 @@ class AccountPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
         self.setWindowTitle(self.tr("Change Account Password"))
         self.btn_account_change_pass.clicked.connect(self.change_account_pass)
         self.btn_account_cancel.clicked.connect(self.reject)
-        self.input_new_usr_pass.textChanged.connect(self.update_meter)
+        self.input_new_usr_pass.textChanged.connect(lambda _: update_meter(self.input_new_usr_pass, self.progressBar_account_pass))
 
     def change_account_pass(self):
         old_usr_pass = self.input_old_usr_pass.text().strip()
@@ -1406,20 +1394,6 @@ class AccountPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
         else:
             QMessageBox.warning(self, self.tr("Warning"), self.tr("Account password could not be changed."))
             return
-
-    def update_meter(self):
-        text = self.input_new_usr_pass.text()
-        total, msg = backend.audit_password_strength(text)
-        self.progressBar_account_pass.setValue(total)
-        color = "#f38ba8" 
-        if msg == "Moderate":
-            color = "#fab387"
-        elif msg == "Strong":
-            color = "#a6e3a1"
-        self.progressBar_account_pass.setStyleSheet(f"""
-            QProgressBar {{ border: none; background-color: #313244; border-radius: 2px; height: 9px; text-align: center; }}
-            QProgressBar::chunk {{ background-color: {color}; border-radius: 2px; }}
-        """)
         
 
 class PasswordManagerPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
@@ -1433,7 +1407,7 @@ class PasswordManagerPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDi
         self.setWindowTitle(self.tr("Change Password Manager Password"))
         self.btn_PM_change_pass.clicked.connect(self.change_PM_pass)
         self.btn_PM_cancel.clicked.connect(self.reject)
-        self.input_new_PM_pass.textChanged.connect(self.update_meter)
+        self.input_new_PM_pass.textChanged.connect(lambda _: update_meter(self.input_new_PM_pass, self.progressBar_PM_pass))
 
     def change_PM_pass(self):
         old_PM_pass = self.input_old_PM_pass.text().strip()
@@ -1463,20 +1437,6 @@ class PasswordManagerPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDi
             QMessageBox.warning(self, self.tr("Warning"), self.tr("Password Manager password could not be changed."))
             return
 
-    def update_meter(self):
-        text = self.input_new_PM_pass.text()
-        total, msg = backend.audit_password_strength(text)
-        self.progressBar_PM_pass.setValue(total)
-        color = "#f38ba8" 
-        if msg == "Moderate":
-            color = "#fab387"
-        elif msg == "Strong":
-            color = "#a6e3a1"
-        self.progressBar_PM_pass.setStyleSheet(f"""
-            QProgressBar {{ border: none; background-color: #313244; border-radius: 2px; height: 9px; text-align: center; }}
-            QProgressBar::chunk {{ background-color: {color}; border-radius: 2px; }}
-        """)
-
 
 class VaultPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
     def __init__(self, vault_name, user_password, parent=None):
@@ -1491,7 +1451,7 @@ class VaultPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
         self.setWindowTitle(self.tr("Change Vault Password"))
         self.btn_vault_change_pass.clicked.connect(self.change_vault_pass)
         self.btn_vault_cancel.clicked.connect(self.reject)
-        self.input_new_vault_pass.textChanged.connect(self.update_meter)
+        self.input_new_vault_pass.textChanged.connect(lambda _: update_meter(self.input_new_vault_pass, self.progressBar_vault_pass))
 
     def change_vault_pass(self):
         old_vault_pass = self.input_old_vault_pass.text().strip()
@@ -1520,20 +1480,6 @@ class VaultPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
         else:
             QMessageBox.warning(self, self.tr("Warning"), self.tr("Vault password could not be changed."))
             return
-
-    def update_meter(self):
-        text = self.input_new_vault_pass.text()
-        total, msg = backend.audit_password_strength(text)
-        self.progressBar_vault_pass.setValue(total)
-        color = "#f38ba8" 
-        if msg == "Moderate":
-            color = "#fab387"
-        elif msg == "Strong":
-            color = "#a6e3a1"
-        self.progressBar_vault_pass.setStyleSheet(f"""
-            QProgressBar {{ border: none; background-color: #313244; border-radius: 2px; height: 9px; text-align: center; }}
-            QProgressBar::chunk {{ background-color: {color}; border-radius: 2px; }}
-        """)
 
 
 class RecoveryDialog(QtWidgets.QDialog, UI_RecoveryDialog):

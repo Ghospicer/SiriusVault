@@ -87,9 +87,9 @@ class Ui_MainWindow(object):
         self.label_6.setMinimumSize(QtCore.QSize(0, 20))
         self.label_6.setMaximumSize(QtCore.QSize(16777215, 25))
         self.label_6.setStyleSheet("QLabel {\n"
-"    color: #e0e0e0;\n"
+"    color: #cdd6f4;\n"
 "    font-family: \"Segoe UI\", sans-serif;\n"
-"    font-size: 14px;\n"
+"    font-size: 11pt;\n"
 "    font-weight: bold;\n"
 "    background-color: transparent;\n"
 "}")
@@ -104,7 +104,7 @@ class Ui_MainWindow(object):
 "    border-radius: 8px;\n"
 "    color: #ffffff;\n"
 "    padding: 2px;\n"
-"    font-size: 13px;\n"
+"    font-size: 10pt;\n"
 "}\n"
 "\n"
 "QLineEdit:focus {\n"
@@ -128,9 +128,9 @@ class Ui_MainWindow(object):
         self.label_5.setMinimumSize(QtCore.QSize(0, 20))
         self.label_5.setMaximumSize(QtCore.QSize(16777215, 25))
         self.label_5.setStyleSheet("QLabel {\n"
-"    color: #e0e0e0;\n"
+"    color: #cdd6f4;\n"
 "    font-family: \"Segoe UI\", sans-serif;\n"
-"    font-size: 14px;\n"
+"    font-size: 11pt;\n"
 "    font-weight: bold;\n"
 "    background-color: transparent;\n"
 "}")
@@ -154,7 +154,7 @@ class Ui_MainWindow(object):
 "    border-radius: 8px;\n"
 "    color: #ffffff;\n"
 "    padding: 2px;\n"
-"    font-size: 13px;\n"
+"    font-size: 10pt;\n"
 "}\n"
 "\n"
 "QLineEdit:focus {\n"
@@ -174,7 +174,7 @@ class Ui_MainWindow(object):
 "    border-radius: 8px;\n"
 "    padding: 5px;\n"
 "    font-weight: bold;\n"
-"    font-size: 14px;\n"
+"    font-size: 11pt;\n"
 "}\n"
 "\n"
 "QPushButton:hover {\n"
@@ -207,7 +207,7 @@ class Ui_MainWindow(object):
 "    background-color: #313244;\n"
 "    border: 1px solid #565675;\n"
 "    color: #cdd6f4;\n"
-"    font-size: 12px;\n"
+"    font-size: 9pt;\n"
 "    font-weight: bold;\n"
 "    padding: 6px;\n"
 "    border-radius: 8px;\n"
@@ -235,7 +235,7 @@ class Ui_MainWindow(object):
 "    background-color: #313244;\n"
 "    border: 1px solid #565675;\n"
 "    color: #cdd6f4;\n"
-"    font-size: 12px;\n"
+"    font-size: 9pt;\n"
 "    font-weight: bold;\n"
 "    padding: 6px;\n"
 "    border-radius: 8px;\n"
@@ -314,9 +314,9 @@ class Ui_MainWindow(object):
         self.label_8.setMinimumSize(QtCore.QSize(0, 20))
         self.label_8.setMaximumSize(QtCore.QSize(16777215, 25))
         self.label_8.setStyleSheet("QLabel {\n"
-"    color: #e0e0e0;\n"
+"    color: #cdd6f4;\n"
 "    font-family: \"Segoe UI\", sans-serif;\n"
-"    font-size: 14px;\n"
+"    font-size: 11pt;\n"
 "    font-weight: bold;\n"
 "    background-color: transparent;\n"
 "}")
@@ -331,7 +331,7 @@ class Ui_MainWindow(object):
 "    border-radius: 8px;\n"
 "    color: #ffffff;\n"
 "    padding: 2px;\n"
-"    font-size: 13px;\n"
+"    font-size: 10pt;\n"
 "}\n"
 "\n"
 "QLineEdit:focus {\n"
@@ -345,9 +345,9 @@ class Ui_MainWindow(object):
         self.label_7.setMinimumSize(QtCore.QSize(0, 20))
         self.label_7.setMaximumSize(QtCore.QSize(16777215, 25))
         self.label_7.setStyleSheet("QLabel {\n"
-"    color: #e0e0e0;\n"
+"    color: #cdd6f4;\n"
 "    font-family: \"Segoe UI\", sans-serif;\n"
-"    font-size: 14px;\n"
+"    font-size: 11pt;\n"
 "    font-weight: bold;\n"
 "    background-color: transparent;\n"
 "}")
@@ -362,7 +362,7 @@ class Ui_MainWindow(object):
 "    border-radius: 8px;\n"
 "    color: #ffffff;\n"
 "    padding: 2px;\n"
-"    font-size: 13px;\n"
+"    font-size: 10pt;\n"
 "}\n"
 "\n"
 "QLineEdit:focus {\n"
@@ -376,17 +376,22 @@ class Ui_MainWindow(object):
         self.progressBar_reg_pass.setMinimumSize(QtCore.QSize(0, 9))
         self.progressBar_reg_pass.setMaximumSize(QtCore.QSize(16777215, 9))
         self.progressBar_reg_pass.setStyleSheet("QProgressBar {\n"
-"    border: none;\n"
-"    background-color: #313244;\n"
-"    border-radius: 2px;\n"
-"    height: 9px;\n"
-"    text-align: center;\n"
-"}\n"
-"\n"
-"QProgressBar::chunk {\n"
-"    background-color: #f38ba8;\n"
-"    border-radius: 2px;\n"
-"}")
+"        border: none;\n"
+"        background-color: #313244;\n"
+"        border-radius: 2px;\n"
+"        height: 9px;\n"
+"        text-align: center;\n"
+"    }\n"
+"    QProgressBar::chunk {\n"
+"        border-radius: 2px;\n"
+"        background-color: #f38ba8;\n"
+"    }\n"
+"    QProgressBar[strength=\"Moderate\"]::chunk {\n"
+"        background-color: #fab387;\n"
+"    }\n"
+"    QProgressBar[strength=\"Strong\"]::chunk {\n"
+"        background-color: #a6e3a1;\n"
+"    }")
         self.progressBar_reg_pass.setProperty("value", 0)
         self.progressBar_reg_pass.setTextVisible(False)
         self.progressBar_reg_pass.setObjectName("progressBar_reg_pass")
@@ -395,9 +400,9 @@ class Ui_MainWindow(object):
         self.label.setMinimumSize(QtCore.QSize(0, 20))
         self.label.setMaximumSize(QtCore.QSize(16777215, 25))
         self.label.setStyleSheet("QLabel {\n"
-"    color: #e0e0e0;\n"
+"    color: #cdd6f4;\n"
 "    font-family: \"Segoe UI\", sans-serif;\n"
-"    font-size: 14px;\n"
+"    font-size: 11pt;\n"
 "    font-weight: bold;\n"
 "    background-color: transparent;\n"
 "}")
@@ -412,7 +417,7 @@ class Ui_MainWindow(object):
 "    border-radius: 8px;\n"
 "    color: #ffffff;\n"
 "    padding: 2px;\n"
-"    font-size: 13px;\n"
+"    font-size: 10pt;\n"
 "}\n"
 "\n"
 "QLineEdit:focus {\n"
@@ -426,9 +431,9 @@ class Ui_MainWindow(object):
         self.label_2.setMinimumSize(QtCore.QSize(0, 20))
         self.label_2.setMaximumSize(QtCore.QSize(16777215, 25))
         self.label_2.setStyleSheet("QLabel {\n"
-"    color: #e0e0e0;\n"
+"    color: #cdd6f4;\n"
 "    font-family: \"Segoe UI\", sans-serif;\n"
-"    font-size: 14px;\n"
+"    font-size: 11pt;\n"
 "    font-weight: bold;\n"
 "    background-color: transparent;\n"
 "}")
@@ -443,7 +448,7 @@ class Ui_MainWindow(object):
 "    background-color: #313244;\n"
 "    border: 1px solid #565675;\n"
 "    color: #cdd6f4;\n"
-"    font-size: 12px;\n"
+"    font-size: 9pt;\n"
 "    font-weight: bold;\n"
 "    padding: 6px;\n"
 "    border-radius: 8px;\n"
@@ -484,7 +489,7 @@ class Ui_MainWindow(object):
 "    border-radius: 8px;\n"
 "    padding: 5px;\n"
 "    font-weight: bold;\n"
-"    font-size: 14px;\n"
+"    font-size: 11pt;\n"
 "}\n"
 "\n"
 "QPushButton:hover {\n"
@@ -509,7 +514,7 @@ class Ui_MainWindow(object):
 "    background-color: #313244;\n"
 "    border: 1px solid #565675;\n"
 "    color: #cdd6f4;\n"
-"    font-size: 12px;\n"
+"    font-size: 11pt;\n"
 "    font-weight: bold;\n"
 "    padding: 6px;\n"
 "    border-radius: 8px;\n"

@@ -132,17 +132,22 @@ class Ui_Dialog(object):
         self.progressBar_account_pass.setMinimumSize(QtCore.QSize(0, 9))
         self.progressBar_account_pass.setMaximumSize(QtCore.QSize(16777215, 9))
         self.progressBar_account_pass.setStyleSheet("QProgressBar {\n"
-"    border: none;\n"
-"    background-color: #313244;\n"
-"    border-radius: 2px;\n"
-"    height: 9px;\n"
-"    text-align: center;\n"
-"}\n"
-"\n"
-"QProgressBar::chunk {\n"
-"    background-color: #f38ba8;\n"
-"    border-radius: 2px;\n"
-"}")
+"        border: none;\n"
+"        background-color: #313244;\n"
+"        border-radius: 2px;\n"
+"        height: 9px;\n"
+"        text-align: center;\n"
+"    }\n"
+"    QProgressBar::chunk {\n"
+"        border-radius: 2px;\n"
+"        background-color: #f38ba8;\n"
+"    }\n"
+"    QProgressBar[strength=\"Moderate\"]::chunk {\n"
+"        background-color: #fab387;\n"
+"    }\n"
+"    QProgressBar[strength=\"Strong\"]::chunk {\n"
+"        background-color: #a6e3a1;\n"
+"    }")
         self.progressBar_account_pass.setProperty("value", 0)
         self.progressBar_account_pass.setTextVisible(False)
         self.progressBar_account_pass.setObjectName("progressBar_account_pass")
@@ -329,17 +334,22 @@ class Ui_Dialog(object):
         self.progressBar_PM_pass.setMinimumSize(QtCore.QSize(0, 9))
         self.progressBar_PM_pass.setMaximumSize(QtCore.QSize(16777215, 9))
         self.progressBar_PM_pass.setStyleSheet("QProgressBar {\n"
-"    border: none;\n"
-"    background-color: #313244;\n"
-"    border-radius: 2px;\n"
-"    height: 9px;\n"
-"    text-align: center;\n"
-"}\n"
-"\n"
-"QProgressBar::chunk {\n"
-"    background-color: #f38ba8;\n"
-"    border-radius: 2px;\n"
-"}")
+"        border: none;\n"
+"        background-color: #313244;\n"
+"        border-radius: 2px;\n"
+"        height: 9px;\n"
+"        text-align: center;\n"
+"    }\n"
+"    QProgressBar::chunk {\n"
+"        border-radius: 2px;\n"
+"        background-color: #f38ba8;\n"
+"    }\n"
+"    QProgressBar[strength=\"Moderate\"]::chunk {\n"
+"        background-color: #fab387;\n"
+"    }\n"
+"    QProgressBar[strength=\"Strong\"]::chunk {\n"
+"        background-color: #a6e3a1;\n"
+"    }")
         self.progressBar_PM_pass.setProperty("value", 0)
         self.progressBar_PM_pass.setTextVisible(False)
         self.progressBar_PM_pass.setObjectName("progressBar_PM_pass")
@@ -526,17 +536,22 @@ class Ui_Dialog(object):
         self.progressBar_vault_pass.setMinimumSize(QtCore.QSize(0, 9))
         self.progressBar_vault_pass.setMaximumSize(QtCore.QSize(16777215, 9))
         self.progressBar_vault_pass.setStyleSheet("QProgressBar {\n"
-"    border: none;\n"
-"    background-color: #313244;\n"
-"    border-radius: 2px;\n"
-"    height: 9px;\n"
-"    text-align: center;\n"
-"}\n"
-"\n"
-"QProgressBar::chunk {\n"
-"    background-color: #f38ba8;\n"
-"    border-radius: 2px;\n"
-"}")
+"        border: none;\n"
+"        background-color: #313244;\n"
+"        border-radius: 2px;\n"
+"        height: 9px;\n"
+"        text-align: center;\n"
+"    }\n"
+"    QProgressBar::chunk {\n"
+"        border-radius: 2px;\n"
+"        background-color: #f38ba8;\n"
+"    }\n"
+"    QProgressBar[strength=\"Moderate\"]::chunk {\n"
+"        background-color: #fab387;\n"
+"    }\n"
+"    QProgressBar[strength=\"Strong\"]::chunk {\n"
+"        background-color: #a6e3a1;\n"
+"    }")
         self.progressBar_vault_pass.setProperty("value", 0)
         self.progressBar_vault_pass.setTextVisible(False)
         self.progressBar_vault_pass.setObjectName("progressBar_vault_pass")

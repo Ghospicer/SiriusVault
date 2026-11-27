@@ -12,8 +12,8 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_Dialog(object):
     def setupUi(self, Dialog):
         Dialog.setObjectName("Dialog")
-        Dialog.resize(400, 300)
-        Dialog.setMinimumSize(QtCore.QSize(400, 300))
+        Dialog.resize(400, 320)
+        Dialog.setMinimumSize(QtCore.QSize(400, 320))
         Dialog.setMaximumSize(QtCore.QSize(400, 350))
         Dialog.setStyleSheet("QDialog {\n"
 "    background-color: #1e1e2e;\n"
@@ -88,6 +88,30 @@ class Ui_Dialog(object):
         self.input_dialog_vpassword.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
         self.input_dialog_vpassword.setObjectName("input_dialog_vpassword")
         self.verticalLayout.addWidget(self.input_dialog_vpassword)
+        self.progressBar_v_pass = QtWidgets.QProgressBar(parent=Dialog)
+        self.progressBar_v_pass.setMinimumSize(QtCore.QSize(0, 9))
+        self.progressBar_v_pass.setMaximumSize(QtCore.QSize(16777215, 9))
+        self.progressBar_v_pass.setStyleSheet("QProgressBar {\n"
+"        border: none;\n"
+"        background-color: #313244;\n"
+"        border-radius: 2px;\n"
+"        height: 9px;\n"
+"        text-align: center;\n"
+"    }\n"
+"    QProgressBar::chunk {\n"
+"        border-radius: 2px;\n"
+"        background-color: #f38ba8;\n"
+"    }\n"
+"    QProgressBar[strength=\"Moderate\"]::chunk {\n"
+"        background-color: #fab387;\n"
+"    }\n"
+"    QProgressBar[strength=\"Strong\"]::chunk {\n"
+"        background-color: #a6e3a1;\n"
+"    }")
+        self.progressBar_v_pass.setProperty("value", 0)
+        self.progressBar_v_pass.setTextVisible(False)
+        self.progressBar_v_pass.setObjectName("progressBar_v_pass")
+        self.verticalLayout.addWidget(self.progressBar_v_pass)
         self.label_4 = QtWidgets.QLabel(parent=Dialog)
         self.label_4.setMinimumSize(QtCore.QSize(0, 20))
         self.label_4.setMaximumSize(QtCore.QSize(16777215, 20))

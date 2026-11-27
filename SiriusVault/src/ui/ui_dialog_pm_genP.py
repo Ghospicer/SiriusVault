@@ -19,7 +19,7 @@ class Ui_Dialog(object):
         sizePolicy.setHeightForWidth(Dialog.sizePolicy().hasHeightForWidth())
         Dialog.setSizePolicy(sizePolicy)
         Dialog.setMinimumSize(QtCore.QSize(500, 300))
-        Dialog.setMaximumSize(QtCore.QSize(500, 500))
+        Dialog.setMaximumSize(QtCore.QSize(600, 500))
         Dialog.setStyleSheet("QDialog {\n"
 "    background-color: #1e1e2e;\n"
 "    color: #cdd6f4;\n"

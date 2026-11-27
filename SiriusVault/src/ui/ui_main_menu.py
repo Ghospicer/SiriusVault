@@ -256,8 +256,8 @@ class Ui_MainWindow(object):
         self.gridLayout_3 = QtWidgets.QGridLayout(self.page_pm_auth)
         self.gridLayout_3.setObjectName("gridLayout_3")
         self.frame_pm_auth = QtWidgets.QFrame(parent=self.page_pm_auth)
-        self.frame_pm_auth.setMinimumSize(QtCore.QSize(400, 170))
-        self.frame_pm_auth.setMaximumSize(QtCore.QSize(400, 170))
+        self.frame_pm_auth.setMinimumSize(QtCore.QSize(420, 170))
+        self.frame_pm_auth.setMaximumSize(QtCore.QSize(420, 170))
         self.frame_pm_auth.setFrameShape(QtWidgets.QFrame.Shape.StyledPanel)
         self.frame_pm_auth.setFrameShadow(QtWidgets.QFrame.Shadow.Raised)
         self.frame_pm_auth.setObjectName("frame_pm_auth")
@@ -272,7 +272,7 @@ class Ui_MainWindow(object):
         self.label.setMinimumSize(QtCore.QSize(0, 55))
         self.label.setMaximumSize(QtCore.QSize(16777215, 55))
         self.label.setStyleSheet("QLabel {\n"
-"    font-size: 26px;\n"
+"    font-size: 20pt;\n"
 "    color: #89b4fa;\n"
 "    font-weight: bold;\n"
 "    margin-bottom: 20px;\n"
@@ -287,8 +287,9 @@ class Ui_MainWindow(object):
         self.label_3.setMaximumSize(QtCore.QSize(16777215, 20))
         self.label_3.setStyleSheet("QLabel {\n"
 "    color: #cdd6f4;\n"
-"    font-weight: normal;\n"
-"    font-size: 10pt;\n"
+"    font-family: \"Segoe UI\", sans-serif;\n"
+"    font-size: 11pt;\n"
+"    font-weight: bold;\n"
 "    background-color: transparent;\n"
 "}")
         self.label_3.setObjectName("label_3")
@@ -335,18 +336,19 @@ class Ui_MainWindow(object):
         self.gridLayout_4 = QtWidgets.QGridLayout(self.page_pm_reg)
         self.gridLayout_4.setObjectName("gridLayout_4")
         self.frame_pm_reg = QtWidgets.QFrame(parent=self.page_pm_reg)
-        self.frame_pm_reg.setMinimumSize(QtCore.QSize(400, 220))
-        self.frame_pm_reg.setMaximumSize(QtCore.QSize(400, 220))
+        self.frame_pm_reg.setMinimumSize(QtCore.QSize(420, 250))
+        self.frame_pm_reg.setMaximumSize(QtCore.QSize(420, 250))
         self.frame_pm_reg.setFrameShape(QtWidgets.QFrame.Shape.StyledPanel)
         self.frame_pm_reg.setFrameShadow(QtWidgets.QFrame.Shadow.Raised)
         self.frame_pm_reg.setObjectName("frame_pm_reg")
         self.verticalLayout_3 = QtWidgets.QVBoxLayout(self.frame_pm_reg)
+        self.verticalLayout_3.setContentsMargins(9, 9, 9, 9)
         self.verticalLayout_3.setObjectName("verticalLayout_3")
         self.label_2 = QtWidgets.QLabel(parent=self.frame_pm_reg)
         self.label_2.setMinimumSize(QtCore.QSize(0, 55))
         self.label_2.setMaximumSize(QtCore.QSize(16777215, 55))
         self.label_2.setStyleSheet("QLabel {\n"
-"    font-size: 26px;\n"
+"    font-size: 20pt;\n"
 "    color: #89b4fa;\n"
 "    font-weight: bold;\n"
 "    margin-bottom: 20px;\n"
@@ -358,10 +360,16 @@ class Ui_MainWindow(object):
         self.label_4 = QtWidgets.QLabel(parent=self.frame_pm_reg)
         self.label_4.setMinimumSize(QtCore.QSize(0, 20))
         self.label_4.setMaximumSize(QtCore.QSize(16777215, 20))
+        font = QtGui.QFont()
+        font.setFamily("Segoe UI")
+        font.setPointSize(11)
+        font.setBold(True)
+        self.label_4.setFont(font)
         self.label_4.setStyleSheet("QLabel {\n"
 "    color: #cdd6f4;\n"
-"    font-weight: normal;\n"
-"    font-size: 10pt;\n"
+"    font-family: \"Segoe UI\", sans-serif;\n"
+"    font-size: 11pt;\n"
+"    font-weight: bold;\n"
 "    background-color: transparent;\n"
 "}")
         self.label_4.setObjectName("label_4")
@@ -380,13 +388,38 @@ class Ui_MainWindow(object):
         self.input_pm_reg_pass.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
         self.input_pm_reg_pass.setObjectName("input_pm_reg_pass")
         self.verticalLayout_3.addWidget(self.input_pm_reg_pass)
+        self.progressBar_PM_register = QtWidgets.QProgressBar(parent=self.frame_pm_reg)
+        self.progressBar_PM_register.setMinimumSize(QtCore.QSize(0, 9))
+        self.progressBar_PM_register.setMaximumSize(QtCore.QSize(16777215, 9))
+        self.progressBar_PM_register.setStyleSheet("QProgressBar {\n"
+"        border: none;\n"
+"        background-color: #313244;\n"
+"        border-radius: 2px;\n"
+"        height: 9px;\n"
+"        text-align: center;\n"
+"    }\n"
+"    QProgressBar::chunk {\n"
+"        border-radius: 2px;\n"
+"        background-color: #f38ba8;\n"
+"    }\n"
+"    QProgressBar[strength=\"Moderate\"]::chunk {\n"
+"        background-color: #fab387;\n"
+"    }\n"
+"    QProgressBar[strength=\"Strong\"]::chunk {\n"
+"        background-color: #a6e3a1;\n"
+"    }")
+        self.progressBar_PM_register.setProperty("value", 0)
+        self.progressBar_PM_register.setTextVisible(False)
+        self.progressBar_PM_register.setObjectName("progressBar_PM_register")
+        self.verticalLayout_3.addWidget(self.progressBar_PM_register)
         self.label_5 = QtWidgets.QLabel(parent=self.frame_pm_reg)
         self.label_5.setMinimumSize(QtCore.QSize(0, 20))
         self.label_5.setMaximumSize(QtCore.QSize(16777215, 20))
         self.label_5.setStyleSheet("QLabel {\n"
 "    color: #cdd6f4;\n"
-"    font-weight: normal;\n"
-"    font-size: 10pt;\n"
+"    font-family: \"Segoe UI\", sans-serif;\n"
+"    font-size: 11pt;\n"
+"    font-weight: bold;\n"
 "    background-color: transparent;\n"
 "}")
         self.label_5.setObjectName("label_5")
@@ -637,7 +670,7 @@ class Ui_MainWindow(object):
         self.label_cur_storage_path.setMinimumSize(QtCore.QSize(0, 17))
         self.label_cur_storage_path.setStyleSheet("QLabel {\n"
 "    color: #cdd6f4;\n"
-"    font-weight: normal;\n"
+"    font-weight: bold;\n"
 "    font-size: 10pt;\n"
 "    background-color: transparent;\n"
 "}")
@@ -726,7 +759,7 @@ class Ui_MainWindow(object):
         self.label_session_timeout.setMinimumSize(QtCore.QSize(0, 17))
         self.label_session_timeout.setStyleSheet("QLabel {\n"
 "    color: #cdd6f4;\n"
-"    font-weight: normal;\n"
+"    font-weight: bold;\n"
 "    font-size: 10pt;\n"
 "    background-color: transparent;\n"
 "}")
@@ -790,7 +823,7 @@ class Ui_MainWindow(object):
         self.label_session_timeout_2.setMinimumSize(QtCore.QSize(0, 17))
         self.label_session_timeout_2.setStyleSheet("QLabel {\n"
 "    color: #cdd6f4;\n"
-"    font-weight: normal;\n"
+"    font-weight: bold;\n"
 "    font-size: 10pt;\n"
 "    background-color: transparent;\n"
 "}")
@@ -851,7 +884,7 @@ class Ui_MainWindow(object):
         self.label_7 = QtWidgets.QLabel(parent=self.groupBox_settings_apreferences)
         self.label_7.setStyleSheet("QLabel {\n"
 "    color: #cdd6f4;\n"
-"    font-weight: normal;\n"
+"    font-weight: bold;\n"
 "    font-size: 10pt;\n"
 "    background-color: transparent;\n"
 "}")
@@ -1153,8 +1186,8 @@ class Ui_MainWindow(object):
         MainWindow.setCentralWidget(self.centralwidget)
 
         self.retranslateUi(MainWindow)
-        self.stackedWidget.setCurrentIndex(2)
-        self.stack_pass_manager.setCurrentIndex(0)
+        self.stackedWidget.setCurrentIndex(0)
+        self.stack_pass_manager.setCurrentIndex(1)
         QtCore.QMetaObject.connectSlotsByName(MainWindow)
 
     def retranslateUi(self, MainWindow):

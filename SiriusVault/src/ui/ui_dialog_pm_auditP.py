@@ -78,19 +78,24 @@ class Ui_Dialog(object):
         self.verticalLayout.addLayout(self.horizontalLayout)
         self.bar_strength_score = QtWidgets.QProgressBar(parent=Dialog)
         self.bar_strength_score.setMinimumSize(QtCore.QSize(0, 9))
-        self.bar_strength_score.setMaximumSize(QtCore.QSize(16777215, 10))
+        self.bar_strength_score.setMaximumSize(QtCore.QSize(16777215, 9))
         self.bar_strength_score.setStyleSheet("QProgressBar {\n"
-"    border: none;\n"
-"    background-color: #313244;\n"
-"    border-radius: 2px;\n"
-"    height: 9px;\n"
-"    text-align: center;\n"
-"}\n"
-"\n"
-"QProgressBar::chunk {\n"
-"    background-color: #f38ba8;\n"
-"    border-radius: 2px;\n"
-"}")
+"        border: none;\n"
+"        background-color: #313244;\n"
+"        border-radius: 2px;\n"
+"        height: 9px;\n"
+"        text-align: center;\n"
+"    }\n"
+"    QProgressBar::chunk {\n"
+"        border-radius: 2px;\n"
+"        background-color: #f38ba8;\n"
+"    }\n"
+"    QProgressBar[strength=\"Moderate\"]::chunk {\n"
+"        background-color: #fab387;\n"
+"    }\n"
+"    QProgressBar[strength=\"Strong\"]::chunk {\n"
+"        background-color: #a6e3a1;\n"
+"    }")
         self.bar_strength_score.setProperty("value", 0)
         self.bar_strength_score.setTextVisible(False)
         self.bar_strength_score.setObjectName("bar_strength_score")
