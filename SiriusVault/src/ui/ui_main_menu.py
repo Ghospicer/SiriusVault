@@ -42,7 +42,6 @@ class Ui_MainWindow(object):
         self.btn_my_vaults_mm.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.btn_my_vaults_mm.setStyleSheet("QPushButton {\n"
 "    text-align: center;\n"
-"    padding-left: 15px;\n"
 "    border: 2px;\n"
 "    color: #a6adc8;\n"
 "    font-size: 11pt;\n"
@@ -67,7 +66,6 @@ class Ui_MainWindow(object):
         self.btn_create_vault_mm.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.btn_create_vault_mm.setStyleSheet("QPushButton {\n"
 "    text-align: center;\n"
-"    padding-left: 15px;\n"
 "    border: 2px;\n"
 "    color: #a6adc8;\n"
 "    font-size: 11pt;\n"
@@ -92,7 +90,6 @@ class Ui_MainWindow(object):
         self.btn_pass_manager_mm.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.btn_pass_manager_mm.setStyleSheet("QPushButton {\n"
 "    text-align: center;\n"
-"    padding-left: 15px;\n"
 "    border: 2px;\n"
 "    color: #a6adc8;\n"
 "    font-size: 11pt;\n"
@@ -117,7 +114,6 @@ class Ui_MainWindow(object):
         self.btn_settings_mm.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.btn_settings_mm.setStyleSheet("QPushButton {\n"
 "    text-align: center;\n"
-"    padding-left: 15px;\n"
 "    border: 2px;\n"
 "    color: #a6adc8;\n"
 "    font-size: 11pt;\n"
@@ -144,7 +140,6 @@ class Ui_MainWindow(object):
         self.btn_logout_mm.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.btn_logout_mm.setStyleSheet("QPushButton {\n"
 "    text-align: center;\n"
-"    padding-left: 15px;\n"
 "    border: 2px;\n"
 "    color: #dc573c;\n"
 "    font-size: 11pt;\n"
@@ -164,6 +159,30 @@ class Ui_MainWindow(object):
 "}")
         self.btn_logout_mm.setObjectName("btn_logout_mm")
         self.verticalLayout.addWidget(self.btn_logout_mm)
+        self.btn_quit_mm = QtWidgets.QPushButton(parent=self.sidebar_menu)
+        self.btn_quit_mm.setMinimumSize(QtCore.QSize(0, 25))
+        self.btn_quit_mm.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
+        self.btn_quit_mm.setStyleSheet("QPushButton {\n"
+"    text-align: center;\n"
+"    border: 2px;\n"
+"    color: #dc573c;\n"
+"    font-size: 11pt;\n"
+"    background-color: #3d2034;\n"
+"    border-radius: 5px;\n"
+"}\n"
+"\n"
+"QPushButton:hover {\n"
+"    background-color: #dc573c;\n"
+"    color: #ffffff;\n"
+"}\n"
+"\n"
+"QPushButton:checked {\n"
+"    background-color: #313244;\n"
+"    color: #89b4fa;\n"
+"    border-left: 3px solid #89b4fa;\n"
+"}")
+        self.btn_quit_mm.setObjectName("btn_quit_mm")
+        self.verticalLayout.addWidget(self.btn_quit_mm)
         self.horizontalLayout.addWidget(self.sidebar_menu)
         self.stackedWidget = QtWidgets.QStackedWidget(parent=self.centralwidget)
         self.stackedWidget.setStyleSheet("QStackedWidget {\n"
@@ -891,6 +910,7 @@ class Ui_MainWindow(object):
         self.label_7.setObjectName("label_7")
         self.verticalLayout_11.addWidget(self.label_7)
         self.comboBox_theme = QtWidgets.QComboBox(parent=self.groupBox_settings_apreferences)
+        self.comboBox_theme.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.comboBox_theme.setStyleSheet("QComboBox {\n"
 "    background-color: #11111b;\n"
 "    border: 1px solid #45475a;\n"
@@ -984,6 +1004,7 @@ class Ui_MainWindow(object):
         spacerItem2 = QtWidgets.QSpacerItem(20, 40, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
         self.verticalLayout_13.addItem(spacerItem2)
         self.btn_settings_change_pm_pass = QtWidgets.QPushButton(parent=self.verticalFrame)
+        self.btn_settings_change_pm_pass.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.btn_settings_change_pm_pass.setStyleSheet("QPushButton {\n"
 "    background-color: transparent;\n"
 "    color: #89b4fa;\n"
@@ -1094,6 +1115,7 @@ class Ui_MainWindow(object):
         spacerItem3 = QtWidgets.QSpacerItem(20, 40, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
         self.verticalLayout_14.addItem(spacerItem3)
         self.btn_settings_change_user_pass = QtWidgets.QPushButton(parent=self.verticalFrame1)
+        self.btn_settings_change_user_pass.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.btn_settings_change_user_pass.setStyleSheet("QPushButton {\n"
 "    background-color: transparent;\n"
 "    color: #89b4fa;\n"
@@ -1198,6 +1220,7 @@ class Ui_MainWindow(object):
         self.btn_pass_manager_mm.setText(_translate("MainWindow", "Password Manager"))
         self.btn_settings_mm.setText(_translate("MainWindow", "Settings"))
         self.btn_logout_mm.setText(_translate("MainWindow", "Log Out"))
+        self.btn_quit_mm.setText(_translate("MainWindow", "Quit"))
         item = self.table_vaults.horizontalHeaderItem(0)
         item.setText(_translate("MainWindow", "Vault Name"))
         item = self.table_vaults.horizontalHeaderItem(1)

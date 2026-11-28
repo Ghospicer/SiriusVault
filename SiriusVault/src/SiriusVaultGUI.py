@@ -345,7 +345,8 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
         self.saved_TO_index = backend.session.get("session_timeout_index", 1)
         self.saved_lang_index = backend.get_config_settings("language_index", 1)
         self.saved_theme_index = backend.get_config_settings("theme_index", 0)
-        self.is_logging_out = False 
+        self.session_cleaned = False
+        self.is_logging_out = False
 
         setup_password_toggle(self.input_pm_auth_pass)
         setup_password_toggle(self.input_pm_reg_pass)
@@ -361,6 +362,7 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
         self.btn_pass_manager_mm.clicked.connect(self.check_pm_status)
         self.btn_settings_mm.clicked.connect(self.show_settings)
         self.btn_logout_mm.clicked.connect(self.handle_logout)
+        self.btn_quit_mm.clicked.connect(self.handle_quit)
 
         # --- PM Page ---
         self.btn_pm_auth.clicked.connect(self.handle_pm_login)
@@ -781,11 +783,24 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
                 QMessageBox.warning(self, self.tr("Warning!"), self.tr("Password Manager not deleted."))
                 self.check_pm_status()
 
-    def handle_logout(self):
+    def cleanup_session(self):
+        if self.session_cleaned:
+            return
+        print("[INFO] Cleaning up and encrypting data...")
         self.session_monitor.stop()
+        backend.logout_user()
         clear_sensitive_clipboard()
+        self.session_cleaned = True
+
+    def handle_logout(self):
+        self.cleanup_session()
         self.is_logging_out = True 
-        self.close() 
+        self.close()
+
+    def handle_quit(self):
+        self.cleanup_session()
+        self.close()
+        QtWidgets.QApplication.quit()
 
     def changeEvent(self, event):
 
@@ -795,10 +810,9 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
         super().changeEvent(event)
 
     def closeEvent(self, event):
-        print("[INFO] Cleaning up and encrypting data...")
-        
-        backend.logout_user()
-        clear_sensitive_clipboard()
+
+        if not self.session_cleaned:
+            self.cleanup_session()
 
         if self.is_logging_out:
             self.login_window = LoginWindow()
@@ -806,7 +820,7 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
             event.accept() 
         else:
             event.accept()
-            QApplication.quit() 
+            QtWidgets.QApplication.quit() 
 
 # =============================================================================
 # 3. VAULT CONTENT WINDOW
@@ -1323,7 +1337,6 @@ class GeneratePasswordDialog(QtWidgets.QDialog, UI_GeneratePasswordDialog):
 
             phrase = backend.generate_passphrase(wordCount, separator, capitalize, number)
             self.output_dialog_genP_generatedPhrase.setText(phrase)
-
 
     def toggle_reveal(self):
         current_page = self.stackedWidget.currentIndex()
