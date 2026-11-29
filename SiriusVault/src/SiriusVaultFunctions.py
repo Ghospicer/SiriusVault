@@ -1805,7 +1805,7 @@ def audit_password_strength(password):
     # Cheking for repeated char
     most_common_count = Counter(password).most_common(1)[0][1]
     if total_len >= 4 and (most_common_count / total_len) >= 0.5:
-        penalty += 25
+        penalty += most_common_count * 3 #25
 
     # Checking for repeated subsequences
     if re.search(r"(.{2,6})\1+", password):

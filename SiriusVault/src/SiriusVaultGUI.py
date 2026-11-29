@@ -114,6 +114,39 @@ def clear_sensitive_clipboard():
     
     last_copied_sensitive_data = None
 
+def apply_language_change(index: int):
+        supported_locales = ["tr_TR", "en_EN"]
+        if index < 0 or index > len(supported_locales):
+            return False
+
+        app = QCoreApplication.instance()
+        if app is None:
+            return False
+        
+        if not hasattr(app, 'translator') or not isinstance(app.translator, QTranslator):
+            app.translator = QTranslator()
+
+        if not hasattr(app, "qt_translator") or not isinstance(app.qt_translator, QTranslator):
+            app.qt_translator = QTranslator()
+
+        selected_locale = supported_locales[index]
+        lang_code = selected_locale.split("_")[0]
+
+        app.removeTranslator(app.translator)
+        app.removeTranslator(app.qt_translator)
+
+        if selected_locale != "en_EN":
+            qm_path = backend.get_resource_path(f"locales/{selected_locale}.qm")
+            if app.translator.load(qm_path):
+                app.installTranslator(app.translator)
+
+            qt_qm_path = backend.get_resource_path(f"locales/qtbase_{lang_code}.qm")
+            if app.qt_translator.load(qt_qm_path):
+                app.installTranslator(app.qt_translator)
+
+        backend.save_config_settings("language_index", index)
+        return True
+
 def update_meter(line_edit: QLineEdit, progressBar: QtWidgets.QProgressBar, status_lbl: QtWidgets.QLabel | None = None,) -> None:
     text = line_edit.text()
     total, msg = backend.audit_password_strength(text)
@@ -187,31 +220,17 @@ class LoginWindow(QtWidgets.QMainWindow, UI_LoginWindow):
 
     def change_language(self, index):
 
-        app = QCoreApplication.instance()
-        if not hasattr(app, 'translator'):
-            app.translator = QTranslator()
-
-        supported_locales = ["tr_TR", "en_EN", "de_DE", "fr_FR", "es_ES"]
-
-        if index < 0 or index > len(supported_locales):
+        if not apply_language_change(index):
             return
 
-        selected_locale = supported_locales[index]
-
-        if selected_locale == "en_EN":
-            app.removeTranslator(app.translator)
-        else:
-            qm_path = backend.get_resource_path(f"locales/{selected_locale}.qm")
-            if app.translator.load(qm_path):
-                app.installTranslator(app.translator)
-
-        backend.save_config_settings("language_index", index)
-        self.combo_login_language.setCurrentIndex(index)
-        self.combo_register_language.setCurrentIndex(index)
+        for combo in (self.combo_login_language, self.combo_register_language):
+            combo.blockSignals(True)
+            combo.setCurrentIndex(index)
+            combo.blockSignals(False)
         self.retranslateUi(self)
 
     def select_external_storage_login(self):
-        path = QFileDialog.getExistingDirectory(self, "Select External Drive (USB/HDD)")
+        path = QFileDialog.getExistingDirectory(self, self.tr("Select External Drive (USB/HDD):"))
         if path:
             self.selected_storage_path = path
             if backend.initialize_storage(path, default=False):
@@ -416,26 +435,11 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
 
     def change_app_language(self, index):
 
-        app = QCoreApplication.instance()
-        if not hasattr(app, 'translator'):
-            app.translator = QTranslator()
-
-        supported_locales = ["tr_TR", "en_EN"]
-
-        if index < 0 or index >= len(supported_locales):
+        if not apply_language_change(index):
             return
-
-        selected_locale = supported_locales[index]
-
-        if selected_locale == "en_EN":
-            app.removeTranslator(app.translator)
-        else:
-            qm_path = backend.get_resource_path(f"locales/{selected_locale}.qm")
-            if app.translator.load(qm_path):
-                app.installTranslator(app.translator)
-
-        backend.save_config_settings("language_index", index)
+        self.comboBox_language.blockSignals(True)
         self.comboBox_language.setCurrentIndex(index)
+        self.comboBox_language.blockSignals(False)
 
     def change_app_theme(self):
         # UNDER CONSTRUCTION
@@ -527,7 +531,7 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
         if dialog.exec():
             vault_keys = dialog.vault_keys
             question_text = self.tr("Delete vault '{0}' permanently?").format(vault_name)
-            confirm = QMessageBox.question(self, self.tr("Confirm Delete"), question_text, QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+            confirm = QMessageBox.question(self, self.tr("Confirm Delete?"), question_text, QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
             if confirm == QMessageBox.StandardButton.Yes:
                 backend.delete_vault(self.current_user, vault_name, vault_keys, self.user_password)
                 self.load_vaults_table()
@@ -688,7 +692,7 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
 
     def delete_pm_service(self, service_name):
         question_text = self.tr("Remove '{0}'?").format(service_name)
-        reply = QMessageBox.question(self, self.tr("Delete"), question_text, QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        reply = QMessageBox.question(self, self.tr("Delete?"), question_text, QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
         if reply == QMessageBox.StandardButton.Yes:
             
             backend.remove_password_service(service_name)
@@ -707,14 +711,14 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
         self.stackedWidget.setCurrentIndex(2)
 
     def move_storage_logic(self):
-        new_path = QFileDialog.getExistingDirectory(self, "Select New Location to Move Your Data")
+        new_path = QFileDialog.getExistingDirectory(self, self.tr("Select a new location to move your data:"))
         if not new_path:
             return
         
-        confirm = QMessageBox.warning(self, self.tr("Move Data"), self.tr("Your data will be moved to the new location.\nYou will be logged out after this operation to secure your files.\nProceed?"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        confirm = QMessageBox.warning(self, self.tr("Move your Data?"), self.tr("Your data will be moved to the new location.\nYou will be logged out after this operation to secure your files.\nProceed?"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
 
         if confirm == QMessageBox.StandardButton.Yes:
-            QMessageBox.information(self, self.tr("Processing"), self.tr("Moving your data... Please wait."))
+            QMessageBox.information(self, self.tr("Processing..."), self.tr("Moving your data... Please wait."))
             QApplication.processEvents()
 
             if os.path.exists(backend.USER_DATA_FILE):
@@ -774,7 +778,7 @@ class MainMenuWindow(QtWidgets.QMainWindow, UI_MainMenu):
             self.close()
 
     def delete_pm_logic(self):
-        confirm = QMessageBox.question(self, self.tr("Delete Password Manager"), self.tr("All Password(s) will be deleted.\n Proceed?"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        confirm = QMessageBox.question(self, self.tr("Delete Password Manager?"), self.tr("All Password(s) will be deleted.\nProceed?"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
         if confirm == QMessageBox.StandardButton.Yes:
             if backend.delete_passMngr(self.current_user, self.user_password):
                 QMessageBox.information(self, self.tr("Success!"), self.tr("Password Manager deleted."))
@@ -922,22 +926,22 @@ class VaultMenuWindow(QtWidgets.QWidget, UI_VaultMenu):
             self.table_files.setCellWidget(row, 4, action_widget)
 
     def import_file_dialog(self):
-        files, _ = QFileDialog.getOpenFileNames(self, "Select Files to Encrypt")
+        files, _ = QFileDialog.getOpenFileNames(self, self.tr("Select files to encrypt:"))
         if not files: return
 
-        reply = QMessageBox.question(self, self.tr("Secure Delete"), self.tr("Do you want to Securely Delete the original files from your computer after they encrypted in the vault?"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No)
+        reply = QMessageBox.question(self, self.tr("Secure Delete?"), self.tr("Do you want to securely delete the original files from your computer after they encrypted in the vault?"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No)
         delete_originals = (reply == QMessageBox.StandardButton.Yes)
         for f in files:
             self.process_file_import(f, delete_originals)
         self.load_files()
 
     def import_folder_dialog(self):
-        folder_path = QFileDialog.getExistingDirectory(self, "Select Folder to Encrypt")
+        folder_path = QFileDialog.getExistingDirectory(self, self.tr("Select a folder to encrypt:"))
         if folder_path:
-            reply = QMessageBox.question(self, self.tr("Secure Delete"), self.tr("Do you want to Securely Delete the original folder and all its contents after encryption?"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No)
+            reply = QMessageBox.question(self, self.tr("Secure Delete?"), self.tr("Do you want to securely delete the original folder and all its contents after encryption?"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No)
             delete_originals = (reply == QMessageBox.StandardButton.Yes)
 
-            QMessageBox.information(self, self.tr("Processing"), self.tr("Encrypting folder contents... This may take a moment."))
+            QMessageBox.information(self, self.tr("Processing..."), self.tr("Encrypting folder contents. This may take a moment."))
             QApplication.processEvents()
             
             try:
@@ -964,7 +968,7 @@ class VaultMenuWindow(QtWidgets.QWidget, UI_VaultMenu):
             QMessageBox.critical(self, self.tr("ERROR"), self.tr("Multimedia file cannot decrypted!"))
 
     def extract_file(self, file_name):
-        dest_folder = QFileDialog.getExistingDirectory(self, "Select Destination")
+        dest_folder = QFileDialog.getExistingDirectory(self, self.tr("Select Destination:"))
         if dest_folder:
                 backend.extract_file_from_vault(self.vault_name, self.vault_keys, file_name, dest_folder)
                 msg_text = self.tr("File extracted to {0}").format(dest_folder)
@@ -988,10 +992,10 @@ class VaultMenuWindow(QtWidgets.QWidget, UI_VaultMenu):
         if not urls:
             return
         
-        reply = QMessageBox.question(self, self.tr("Secure Delete"), self.tr("Do you want to Securely Delete the original files/folders from your computer after they are encrypted into the vault?"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No)
+        reply = QMessageBox.question(self, self.tr("Secure Delete?"), self.tr("Do you want to securely delete the original files/folders from your computer after they are encrypted into the vault?"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No)
         delete_originals = (reply == QMessageBox.StandardButton.Yes)
 
-        QMessageBox.information(self, self.tr("Processing"), self.tr("Encrypting dropped items..."))
+        QMessageBox.information(self, self.tr("Processing..."), self.tr("Encrypting dropped items..."))
         QApplication.processEvents()
         
         try:
@@ -1397,7 +1401,7 @@ class AccountPasswordChangeDialog(QtWidgets.QDialog, UI_ChangePasswordDialog):
         result, new_recovery_codes = backend.change_user_password(self.username, old_usr_pass, new_usr_pass)
         if result:
             msg_text = self.tr("Account password changed!")
-            msg_text += ("\nNew Recovery codes Created.")
+            msg_text += self.tr("\nNew Recovery Codes created.")
             code_str = "\n".join(new_recovery_codes)
             msg_text += self.tr("\nIMPORTANT: SAVE THESE NEW RECOVERY CODES!\n")
             msg_text += self.tr("If you lose your password, these are the ONLY way to recover your account.\n\n")
@@ -1501,7 +1505,7 @@ class RecoveryDialog(QtWidgets.QDialog, UI_RecoveryDialog):
         #uic.loadUi(get_ui_path("dialog_recovery.ui"), self)
         self.setupUi(self)
 
-        self.setWindowTitle("Account Recovery")
+        self.setWindowTitle(self.tr("Account Recovery"))
         
         self.stackedWidget.setCurrentIndex(0)
 
@@ -1546,7 +1550,7 @@ class RecoveryDialog(QtWidgets.QDialog, UI_RecoveryDialog):
     def copy_to_clipboard(self):
         secure_copy_to_clipboard(self.output_recovered_pass.text())
         original_text = self.btn_dialog_rec_copy.text()
-        self.btn_dialog_rec_copy.setText("Copied!")
+        self.btn_dialog_rec_copy.setText(self.tr("Copied!"))
         QtCore.QTimer.singleShot(1000, lambda: self.btn_dialog_rec_copy.setText(original_text))
 
 class MultimediaManagerDialog(QtWidgets.QDialog, UI_MultimediaPreviewDialog):
@@ -1557,7 +1561,8 @@ class MultimediaManagerDialog(QtWidgets.QDialog, UI_MultimediaPreviewDialog):
 
         self.temp_path = temp_path
         self.file_name = file_name
-        self.setWindowTitle(f"Multimedia Preview - {file_name}")
+        title = self.tr("Multimedia Preview")
+        self.setWindowTitle(f"{title} - {file_name}")
 
         self.player = None
         self.audio_output = None
