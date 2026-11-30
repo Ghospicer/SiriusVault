@@ -203,8 +203,8 @@ class LoginWindow(QtWidgets.QMainWindow, UI_LoginWindow):
         self.input_user_password_reg.textChanged.connect(lambda _:update_meter(self.input_user_password_reg, self.progressBar_reg_pass))
 
         # --- Language Change ---
-        self.combo_login_language.currentIndexChanged.connect(self.change_language)
-        self.combo_register_language.currentIndexChanged.connect(self.change_language) 
+        self.combo_login_language.currentIndexChanged.connect(self.change_app_language)
+        self.combo_register_language.currentIndexChanged.connect(self.change_app_language) 
         saved_lang_index = backend.get_config_settings("language_index", 1)
         self.combo_login_language.setCurrentIndex(saved_lang_index)
         self.combo_register_language.setCurrentIndex(saved_lang_index)
@@ -218,7 +218,7 @@ class LoginWindow(QtWidgets.QMainWindow, UI_LoginWindow):
             if dialog.recovered_password:
                 self.stackedWidget.setCurrentIndex(0)
 
-    def change_language(self, index):
+    def change_app_language(self, index):
 
         if not apply_language_change(index):
             return

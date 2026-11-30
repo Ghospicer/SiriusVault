@@ -29,6 +29,7 @@ except ImportError:
     print("Legacy functions not found!")
 
 APP_VERSION = "1.0.0"
+VERSION_NAME = "Lettuce Snatcher"
 
 # Constants for user, password and vault management
 # GLOBAL PATH VARIABLES
@@ -609,7 +610,7 @@ def decrypt_passdata_file(enc_key):
         print(f"[ERROR] PM data DEC failed: {e}")
         return None
 
-# Recovery (Testing)
+# Recovery
 def generate_recovery_codes(count=6):
     codes = []
     for _ in range(count):
@@ -694,7 +695,7 @@ def recover_account_with_code(username, recovery_code):
             continue
     return None
 
-# Multimedia Manager (Test for GUI)
+# Multimedia Manager
 def multimedia_manager(vault_name, vault_keys, file_name):
     if not is_session_active():
         return None
@@ -731,7 +732,7 @@ def calculate_file_hash(filepath):
             sha256_hash.update(byte_block)
     return sha256_hash.hexdigest()
 
-# External Vault Functions
+# External Vault Functions (IN TEST)
 def format_drive_windows(drive_path):
     try:
         is_admin = ctypes.windll.shell32.IsUserAnAdmin()
